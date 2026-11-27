@@ -2,48 +2,131 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Apps van WIT</title>
-<meta name="description" content="De apps van WIT bv: Core en sip.">
+<meta name="description" content="De apps van WIT bv: Core en sip. The apps by WIT bv: Core and sip.">
 <link rel="canonical" href="https://apps.wit.agency/">
+<meta name="theme-color" content="#0B0B0C">
 <style>
-body{font:16px/1.6 system-ui,sans-serif;max-width:680px;margin:0 auto;padding:24px 16px 64px;color:#0b0b0c;background:#fff}
-h1{font-size:28px;margin:.2em 0}h2{font-size:19px;margin:1.6em 0 .3em}
-a{color:#7a3ff2}hr{border:0;border-top:2px solid #0b0b0c;margin:40px 0}
-ul{padding-left:1.2em}small{color:#555}
+@font-face{font-family:'Manrope';font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-latin.woff2) format('woff2')}
+@font-face{font-family:'Unbounded';font-weight:200 900;font-display:swap;src:url(/assets/fonts/unbounded-latin.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-weight:100 900;font-display:swap;src:url(/assets/fonts/fraunces-latin-opsz-normal.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-weight:100 1000;font-display:swap;src:url(/assets/fonts/dm-sans-latin-opsz-normal.woff2) format('woff2')}
+:root{--ink:#0B0B0C;--paper:#F5F4F0}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font:16px/1.6 'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:980px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 20px 64px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.wit{font:800 15px/1 'Manrope',sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.seg{display:flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px}
+.seg button{font:700 13px/1 'Manrope',sans-serif;border:0;background:none;color:var(--ink);padding:7px 12px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+h1{font:800 clamp(30px,6vw,44px)/1.1 'Manrope',sans-serif;letter-spacing:-.02em;margin:48px 0 10px}
+.intro{max-width:36em;margin:0 0 36px;color:#3a3a3e}
+.apps{display:grid;gap:24px;grid-template-columns:1fr}
+@media (min-width:760px){.apps{grid-template-columns:1fr 1fr}}
+.app{position:relative;overflow:hidden;border-radius:24px;padding:26px 24px 24px;min-height:340px;display:flex;flex-direction:column}
+.app p{margin:0}
+.links{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;padding-top:24px;position:relative;z-index:1}
+
+/* Core: zelfde vormtaal als de app */
+.core{background:#7A3FF2;color:#fff;border:3px solid #0B0B0C;box-shadow:6px 6px 0 #0B0B0C}
+.core .mark{position:absolute;right:-64px;top:-70px;width:190px;transform:rotate(14deg)}
+.core .logo{position:relative;display:inline-block;padding:8px 0 0 12px;align-self:flex-start}
+.core .logo .w{position:relative;z-index:1;display:inline-block;transform:rotate(-2deg);color:#0B0B0C;font:900 30px/1 'Unbounded',sans-serif;letter-spacing:-.03em;-webkit-text-stroke:9px #fff;paint-order:stroke fill;filter:drop-shadow(2px 0 0 #0B0B0C) drop-shadow(-2px 0 0 #0B0B0C) drop-shadow(0 2px 0 #0B0B0C) drop-shadow(0 -2px 0 #0B0B0C) drop-shadow(3px 4px 0 #0B0B0C)}
+.core .logo svg{position:absolute;left:-2px;top:-8px;width:34px;height:34px;z-index:2;transform:rotate(-6deg)}
+.core .tag{font:900 clamp(22px,4.4vw,28px)/1.15 'Unbounded',sans-serif;text-transform:uppercase;letter-spacing:-.01em;margin-top:26px;position:relative;z-index:1}
+.core .st{display:inline-block;background:#fff;color:#0B0B0C;border:3px solid #0B0B0C;border-radius:14px;padding:0 12px 3px;box-shadow:4px 4px 0 #0B0B0C;transform:rotate(-2deg)}
+.core .sub{margin-top:12px;color:#F1ECFF;position:relative;z-index:1}
+.core .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:3px solid #0B0B0C;border-radius:14px;box-shadow:3px 3px 0 #0B0B0C;background:#fff;color:#0B0B0C;font:800 13px/1 'Unbounded',sans-serif;text-transform:uppercase;letter-spacing:.03em;text-decoration:none}
+.core .btn.lime{background:#CDF73A}
+
+/* sip: zelfde vormtaal als sipapp.eu */
+.sip{background:#F4E8D2;color:#180D2B;font-family:'DM Sans',system-ui,sans-serif;border:.5px solid #E2D3B2;border-radius:18px}
+.sip .brand svg{width:64px;height:65px;display:block}
+.sip .label{margin-top:26px;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#4A3568}
+.sip .tag{font:500 clamp(26px,4.8vw,32px)/1.12 'Fraunces',Georgia,serif;letter-spacing:-.01em;margin-top:8px}
+.sip .tag em{font-style:italic;color:#9E3B52}
+.sip .sub{margin-top:12px;color:#4A3568}
+.sip .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:10px;font:500 15px/1 'DM Sans',sans-serif;text-decoration:none;color:#180D2B}
+.sip .btn.gold{background:#C49040}
+.sip .btn.quiet{border:1px solid #8A7060}
+
+.contact{margin-top:48px;padding-top:20px;border-top:1.5px solid var(--ink);font-size:14px;color:#3a3a3e}
+.contact a{color:var(--ink);font-weight:700}
+.js [data-l]:not(.on){display:none}
+:focus-visible{outline:3px solid #7A3FF2;outline-offset:3px;border-radius:6px}
 </style>
 </head>
 <body>
+<div class="wrap">
+<header class="top">
+<span class="wit">WIT</span>
+<div class="seg" role="group" aria-label="Taal / Language"><button type="button" data-set="nl" aria-pressed="true">NL</button><button type="button" data-set="en" aria-pressed="false">EN</button></div>
+</header>
 
+<main>
+<div data-l="nl" lang="nl">
 <h1>Apps van WIT</h1>
-<p>WIT bv maakt een paar kleine apps. Hier vind je per app de privacyverklaring en hoe je ons bereikt.</p>
-
-<h2>Core</h2>
-<p>Train samen, elk op je eigen telefoon. Dezelfde oefening, op hetzelfde moment.</p>
-<ul><li><a href="/core/privacy">Privacyverklaring van Core</a></li></ul>
-
-<h2>sip</h2>
-<p>Hou bij wat je drinkt, binnen een budget dat je zelf kiest.</p>
-<ul><li><a href="https://sipapp.eu">sipapp.eu</a>, met de privacyverklaring en hoe je je account verwijdert</li></ul>
-
-<h2>Contact</h2>
-<p>WIT bv, Villastraat 32, 3120 Tremelo, België<br>Ondernemingsnummer 0666.972.295<br><a href="mailto:jan@wit.agency">jan@wit.agency</a></p>
-
-<hr>
-
+<p class="intro">WIT bv maakt een paar kleine apps. Hier vind je per app de privacyverklaring en hoe je ons bereikt.</p>
+</div>
+<div data-l="en" lang="en">
 <h1>Apps by WIT</h1>
-<p>WIT bv makes a few small apps. For each app you will find its privacy statement and how to reach us.</p>
+<p class="intro">WIT bv makes a few small apps. For each app you will find its privacy statement and how to reach us.</p>
+</div>
 
-<h2>Core</h2>
-<p>Train together, each on your own phone. Same exercise, same moment.</p>
-<ul><li><a href="/core/privacy#en">Core privacy statement</a></li></ul>
+<div class="apps">
+<section class="app core" aria-label="Core">
+<svg class="mark" viewBox="-6 -6 116 116" aria-hidden="true"><g transform="translate(5 5)" fill="#0B0B0C" stroke="#0B0B0C" stroke-width="3" stroke-linejoin="round"><path d="M50 90C22 70 6 54 6 34 6 19 17 8 31 8c9 0 15 5 19 12 4-7 10-12 19-12 14 0 25 11 25 26 0 20-16 36-44 56z"/></g><g fill="#FF2E8B" stroke="#0B0B0C" stroke-width="3" stroke-linejoin="round"><path d="M50 90C22 70 6 54 6 34 6 19 17 8 31 8c9 0 15 5 19 12 4-7 10-12 19-12 14 0 25 11 25 26 0 20-16 36-44 56z"/></g></svg>
+<span class="logo"><svg viewBox="-6 -6 116 116" aria-hidden="true"><polygon points="60,2 16,58 44,58 34,98 84,38 56,38 68,2" fill="#14C4E3" stroke="#0B0B0C" stroke-width="7" stroke-linejoin="round"/></svg><span class="w">core</span></span>
+<div data-l="nl" lang="nl">
+<p class="tag"><span class="st">Samen</span> trainen</p>
+<p class="sub">Elk op je eigen telefoon. Dezelfde oefening, op hetzelfde moment.</p>
+</div>
+<div data-l="en" lang="en">
+<p class="tag"><span class="st">Train</span> together</p>
+<p class="sub">Each on your own phone. Same exercise, same moment.</p>
+</div>
+<div class="links">
+<a class="btn lime" href="/core/privacy#nl" data-l="nl">Privacyverklaring</a>
+<a class="btn lime" href="/core/privacy#en" data-l="en">Privacy statement</a>
+</div>
+</section>
 
-<h2>sip</h2>
-<p>Keep track of what you drink, within a budget you set yourself.</p>
-<ul><li><a href="https://sipapp.eu">sipapp.eu</a>, with the privacy statement and how to delete your account</li></ul>
+<section class="app sip" aria-label="sip">
+<span class="brand"><svg viewBox="0 0 452 458" aria-hidden="true"><use href="/assets/sip-sprite.svg#ring" style="color:#9E3B52"/><use href="/assets/sip-sprite.svg#word" style="color:#180D2B"/></svg></span>
+<div data-l="nl" lang="nl">
+<p class="label">Drinkbudget</p>
+<p class="tag">Hou bij wat je drinkt, binnen een budget dat <em>je zelf kiest</em>.</p>
+</div>
+<div data-l="en" lang="en">
+<p class="label">Drinks budget</p>
+<p class="tag">Keep track of what you drink, within a budget <em>you set yourself</em>.</p>
+</div>
+<div class="links">
+<a class="btn gold" href="https://sipapp.eu">sipapp.eu</a>
+<a class="btn quiet" href="https://sipapp.eu/privacy/" data-l="nl">Privacy</a>
+<a class="btn quiet" href="https://sipapp.eu/account-verwijderen/" data-l="nl">Account verwijderen</a>
+<a class="btn quiet" href="https://sipapp.eu/privacy/" data-l="en">Privacy</a>
+<a class="btn quiet" href="https://sipapp.eu/account-verwijderen/" data-l="en">Delete account</a>
+</div>
+</section>
+</div>
+</main>
 
-<h2>Contact</h2>
-<p>WIT bv, Villastraat 32, 3120 Tremelo, Belgium<br>Company number 0666.972.295<br><a href="mailto:jan@wit.agency">jan@wit.agency</a></p>
-
+<footer class="contact">
+<p data-l="nl" lang="nl">WIT bv, Villastraat 32, 3120 Tremelo, België · ondernemingsnummer 0666.972.295 · <a href="mailto:jan@wit.agency">jan@wit.agency</a></p>
+<p data-l="en" lang="en">WIT bv, Villastraat 32, 3120 Tremelo, Belgium · company number 0666.972.295 · <a href="mailto:jan@wit.agency">jan@wit.agency</a></p>
+</footer>
+</div>
+<script>
+(function(){var d=document.documentElement;d.classList.add('js');
+function set(l){document.querySelectorAll('[data-l]').forEach(function(e){e.classList.toggle('on',e.dataset.l===l)});
+document.querySelectorAll('.seg button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.set===l))});d.lang=l;
+document.title=l==='nl'?'Apps van WIT':'Apps by WIT';}
+var l=location.hash==='#en'?'en':location.hash==='#nl'?'nl':((navigator.language||'nl').toLowerCase().indexOf('nl')===0?'nl':'en');
+set(l);document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set);history.replaceState(null,'','#'+b.dataset.set)})});})();
+</script>
 </body>
 </html>

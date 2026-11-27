@@ -14,3 +14,7 @@ Small static site for the apps of WIT bv: an overview and the privacy statement 
 - Base directory: `/`
 - Port: `80`
 - Domain: `https://apps.wit.agency`
+
+## Design
+
+Each app keeps its own look: the Core privacy page and the Core card follow the app (Unbounded, Manrope, purple, stickers), the sip card follows sipapp.eu (Fraunces, DM Sans, cream and plum, the wine-ring logo from `assets/sip-sprite.svg`). Fonts are served from this site (`assets/fonts`, SIL Open Font License), so nothing is loaded from Google.
