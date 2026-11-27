@@ -4,26 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Apps van WIT</title>
-<meta name="description" content="De apps van WIT bv: Core en sip. The apps by WIT bv: Core and sip.">
+<meta name="description" content="De apps van WIT bv. The apps by WIT bv.">
 <link rel="canonical" href="https://apps.wit.agency/">
-<meta name="theme-color" content="#0B0B0C">
+<meta name="theme-color" content="#FFFFFF">
 <style>
 @font-face{font-family:'Manrope';font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-latin.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:200;font-display:swap;src:url(/assets/fonts/montserrat-latin-200-normal.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:300;font-display:swap;src:url(/assets/fonts/montserrat-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:900;font-display:swap;src:url(/assets/fonts/archivo-latin-900-normal.woff2) format('woff2')}
+@font-face{font-family:'Syne';font-weight:600;font-display:swap;src:url(/assets/fonts/syne-latin-600-normal.woff2) format('woff2')}
 @font-face{font-family:'Unbounded';font-weight:200 900;font-display:swap;src:url(/assets/fonts/unbounded-latin.woff2) format('woff2')}
 @font-face{font-family:'Fraunces';font-weight:100 900;font-display:swap;src:url(/assets/fonts/fraunces-latin-opsz-normal.woff2) format('woff2')}
 @font-face{font-family:'DM Sans';font-weight:100 1000;font-display:swap;src:url(/assets/fonts/dm-sans-latin-opsz-normal.woff2) format('woff2')}
-:root{--ink:#0B0B0C;--paper:#F5F4F0}
+:root{--ink:#0B0B0C;--text:#26282D;--soft:#5B6068;--line:#E4E6EA;--mist:#F5F6F8;--spray:linear-gradient(105deg,#14C4E3 0%,#7A3FF2 38%,#FF2E8B 70%,#FF5A3C 100%)}
 *{box-sizing:border-box}
 html,body{overflow-x:clip}
-body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font:16px/1.6 'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:980px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 20px 64px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.wit{font:800 15px/1 'Manrope',sans-serif;letter-spacing:.18em;text-transform:uppercase}
-.seg{display:flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px}
-.seg button{font:700 13px/1 'Manrope',sans-serif;border:0;background:none;color:var(--ink);padding:7px 12px;border-radius:999px;cursor:pointer}
+body{margin:0;min-height:100vh;background:#fff;color:var(--text);font:17px/1.6 'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.hdr{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:max(14px,env(safe-area-inset-top));padding-bottom:14px}
+.logo{display:inline-flex;align-items:baseline;color:var(--ink);text-decoration:none}
+.logo__wit{font:900 26px/1 'Archivo',sans-serif;letter-spacing:-.01em;background:var(--spray);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo__agency{font:600 12px/1 'Syne',sans-serif;margin-left:1px}
+.logo--foot .logo__wit{font-size:22px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{font:700 12px/1 'Manrope',sans-serif;border:0;background:none;color:var(--soft);padding:8px 12px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
-h1{font:800 clamp(30px,6vw,44px)/1.1 'Manrope',sans-serif;letter-spacing:-.02em;margin:48px 0 10px}
-.intro{max-width:36em;margin:0 0 36px;color:#3a3a3e}
+.seg button:not([aria-pressed=true]):hover{color:#FF2E8B}
+.hero{padding:72px 0 56px}
+h1{font:200 clamp(48px,9vw,104px)/1.02 'Montserrat',sans-serif;letter-spacing:-.03em;color:var(--ink);margin:0}
+h1 .g{background:var(--spray);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:300}
+.intro{max-width:30em;margin:22px 0 0;color:var(--soft)}
+.band{background:var(--mist);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:64px 0}
+.overline{font:700 12px/1 'Manrope',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:0 0 22px}
 .apps{display:grid;gap:24px;grid-template-columns:1fr}
 @media (min-width:760px){.apps{grid-template-columns:1fr 1fr}}
 .app{position:relative;overflow:hidden;border-radius:24px;padding:26px 24px 24px;min-height:340px;display:flex;flex-direction:column}
@@ -53,29 +66,34 @@ h1{font:800 clamp(30px,6vw,44px)/1.1 'Manrope',sans-serif;letter-spacing:-.02em;
 .sip .btn.gold{background:#C49040}
 .sip .btn.quiet{border:1px solid #8A7060}
 
-.contact{margin-top:48px;padding-top:20px;border-top:1.5px solid var(--ink);font-size:14px;color:#3a3a3e}
-.contact a{color:var(--ink);font-weight:700}
+.ftr{padding:48px 0 64px}
+.ftr .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 28px}
+.ftr p{margin:0;font-size:14px;color:var(--soft)}
+.ftr a{color:var(--ink);font-weight:700}
 .js [data-l]:not(.on){display:none}
-:focus-visible{outline:3px solid #7A3FF2;outline-offset:3px;border-radius:6px}
+:focus-visible{outline:3px solid #7A3FF2;outline-offset:2px;border-radius:6px}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header class="top">
-<span class="wit">WIT</span>
+<header class="hdr"><div class="wrap">
+<a class="logo" href="https://wit.agency" aria-label="WIT.agency"><span class="logo__wit" aria-hidden="true">WIT</span><span class="logo__agency" aria-hidden="true">.agency</span></a>
 <div class="seg" role="group" aria-label="Taal / Language"><button type="button" data-set="nl" aria-pressed="true">NL</button><button type="button" data-set="en" aria-pressed="false">EN</button></div>
-</header>
+</div></header>
 
 <main>
+<section class="hero"><div class="wrap">
 <div data-l="nl" lang="nl">
-<h1>Apps van WIT</h1>
-<p class="intro">WIT bv maakt een paar kleine apps. Hier vind je per app de privacyverklaring en hoe je ons bereikt.</p>
+<h1>Apps van<br><span class="g">WIT</span></h1>
+<p class="intro">WIT bv maakt apps en tools. Per app vind je hier de privacyverklaring en hoe je ons bereikt.</p>
 </div>
 <div data-l="en" lang="en">
-<h1>Apps by WIT</h1>
-<p class="intro">WIT bv makes a few small apps. For each app you will find its privacy statement and how to reach us.</p>
+<h1>Apps by<br><span class="g">WIT</span></h1>
+<p class="intro">WIT bv makes apps and tools. For each app you will find its privacy statement here, and how to reach us.</p>
 </div>
+</div></section>
 
+<section class="band"><div class="wrap">
+<p class="overline"><span data-l="nl" lang="nl">Onze apps</span><span data-l="en" lang="en">Our apps</span></p>
 <div class="apps">
 <section class="app core" aria-label="Core">
 <svg class="mark" viewBox="-6 -6 116 116" aria-hidden="true"><g transform="translate(5 5)" fill="#0B0B0C" stroke="#0B0B0C" stroke-width="3" stroke-linejoin="round"><path d="M50 90C22 70 6 54 6 34 6 19 17 8 31 8c9 0 15 5 19 12 4-7 10-12 19-12 14 0 25 11 25 26 0 20-16 36-44 56z"/></g><g fill="#FF2E8B" stroke="#0B0B0C" stroke-width="3" stroke-linejoin="round"><path d="M50 90C22 70 6 54 6 34 6 19 17 8 31 8c9 0 15 5 19 12 4-7 10-12 19-12 14 0 25 11 25 26 0 20-16 36-44 56z"/></g></svg>
@@ -113,13 +131,14 @@ h1{font:800 clamp(30px,6vw,44px)/1.1 'Manrope',sans-serif;letter-spacing:-.02em;
 </div>
 </section>
 </div>
+</div></section>
 </main>
 
-<footer class="contact">
+<footer class="ftr"><div class="wrap">
+<a class="logo logo--foot" href="https://wit.agency" aria-label="WIT.agency"><span class="logo__wit" aria-hidden="true">WIT</span><span class="logo__agency" aria-hidden="true">.agency</span></a>
 <p data-l="nl" lang="nl">WIT bv, Villastraat 32, 3120 Tremelo, België · ondernemingsnummer 0666.972.295 · <a href="mailto:jan@wit.agency">jan@wit.agency</a></p>
 <p data-l="en" lang="en">WIT bv, Villastraat 32, 3120 Tremelo, Belgium · company number 0666.972.295 · <a href="mailto:jan@wit.agency">jan@wit.agency</a></p>
-</footer>
-</div>
+</div></footer>
 <script>
 (function(){var d=document.documentElement;d.classList.add('js');
 function set(l){document.querySelectorAll('[data-l]').forEach(function(e){e.classList.toggle('on',e.dataset.l===l)});
