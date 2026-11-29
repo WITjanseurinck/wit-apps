@@ -17,6 +17,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#7A3FF2">
 <link rel="icon" href="/core/icon.svg" type="image/svg+xml">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
+gtag('js',new Date());gtag('config','G-05NK1QFEZH');
+(function(){var c=null;try{c=localStorage.getItem('witapps.consent')}catch(e){}
+window.__wa_load=function(){if(window.__wa_loaded)return;window.__wa_loaded=1;gtag('consent','update',{analytics_storage:'granted'});var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-05NK1QFEZH';document.head.appendChild(s)};
+if(c==='granted')window.__wa_load();})();</script>
+
 <style>
 @font-face{font-family:'Manrope';font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Manrope';font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
@@ -89,6 +96,13 @@ ol.steps p{margin:0 0 12px}
 .wl-err{margin:10px 0 0;font-size:14px;color:#FFB3D1;display:none}
 .card.dark small{display:block;margin-top:12px;font-size:13px;color:#BDB6CC}
 .card.dark small a{color:#fff}
+#consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;max-width:520px;margin:0 auto;background:#fff;color:var(--ink);border:var(--sticker);border-radius:20px;box-shadow:var(--sh-m);padding:16px 18px;font-size:14px;line-height:1.45}
+#consent p{margin:0 0 12px}
+#consent a{color:var(--purple);font-weight:700}
+#consent .cb{display:flex;gap:10px}
+#consent button{flex:1;font:800 13px/1 var(--display);letter-spacing:.03em;text-transform:uppercase;padding:13px 12px;border-radius:999px;border:var(--sticker);background:#fff;color:var(--ink);cursor:pointer}
+#consent button.yes{background:var(--lime)}
+.cset{background:none;border:0;padding:0;color:#fff;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
 :focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:6px}
 @media (min-width:720px){.mark{right:-200px;top:40px;width:300px}}
 html{scroll-behavior:smooth}
@@ -118,7 +132,7 @@ html{scroll-behavior:smooth}
 <li><h3>Train en zeg wat je ervan vindt</h3><p>Mail naar <a href="mailto:jan@wit.agency">jan@wit.agency</a> of stuur me een berichtje.</p></li>
 </ol></section>
 <section class="card dark"><h2>iPhone</h2><p>De iPhone-versie komt later. Wil je een seintje als het zover is? Laat je mailadres achter, dan stuur ik je een berichtje.</p><form class="wl" action="https://docs.google.com/forms/d/e/1FAIpQLSf8sHm2QlRDNugEeaWYHmXMSxEgMbYpZIklOaPlDfda9B4FgQ/formResponse" method="post" novalidate><label class="sr" for="wl-nl" style="position:absolute;left:-9999px">Je mailadres</label><input id="wl-nl" type="email" name="entry.286590129" placeholder="jij@voorbeeld.be" autocomplete="email" required><button class="btn" type="submit">Hou me op de hoogte</button></form><p class="wl-ok">Genoteerd! Je hoort van me zodra Core op de iPhone staat.</p><p class="wl-err">Dat lijkt geen geldig mailadres.</p><small>We gebruiken je adres enkel voor dit ene bericht. Meer in de <a href="/core/privacy#nl">privacyverklaring</a>.</small></section>
-<p class="upd">Core is een app van WIT bv. <a href="/core/privacy#nl" style="color:#fff;font-weight:700">Privacyverklaring</a></p>
+<p class="upd">Core is een app van WIT bv. <a href="/core/privacy#nl" style="color:#fff;font-weight:700">Privacyverklaring</a> · <button type="button" class="cset">Cookie-instellingen</button></p>
 </div>
 <div class="lang" lang="en" data-l="en" id="en">
 <p class="eyebrow">Testers wanted</p>
@@ -136,10 +150,11 @@ html{scroll-behavior:smooth}
 <li><h3>Train and tell me what you think</h3><p>Email <a href="mailto:jan@wit.agency">jan@wit.agency</a> or send me a message.</p></li>
 </ol></section>
 <section class="card dark"><h2>iPhone</h2><p>The iPhone version is coming later. Want a heads-up when it is ready? Leave your email address and I will let you know.</p><form class="wl" action="https://docs.google.com/forms/d/e/1FAIpQLSf8sHm2QlRDNugEeaWYHmXMSxEgMbYpZIklOaPlDfda9B4FgQ/formResponse" method="post" novalidate><label class="sr" for="wl-en" style="position:absolute;left:-9999px">Your email address</label><input id="wl-en" type="email" name="entry.286590129" placeholder="you@example.com" autocomplete="email" required><button class="btn" type="submit">Keep me posted</button></form><p class="wl-ok">Got it! You will hear from me as soon as Core is on iPhone.</p><p class="wl-err">That does not look like a valid email address.</p><small>We only use your address for this one message. More in the <a href="/core/privacy#en">privacy statement</a>.</small></section>
-<p class="upd">Core is an app by WIT bv. <a href="/core/privacy#en" style="color:#fff;font-weight:700">Privacy statement</a></p>
+<p class="upd">Core is an app by WIT bv. <a href="/core/privacy#en" style="color:#fff;font-weight:700">Privacy statement</a> · <button type="button" class="cset">Cookie settings</button></p>
 </div>
 </main>
 </div>
+<div id="consent" role="dialog" aria-live="polite" hidden><p id="consent-t"></p><div class="cb"><button type="button" id="consent-no"></button><button type="button" class="yes" id="consent-yes"></button></div></div>
 <script>
 (function(){var d=document.documentElement;d.classList.add('js');
 function set(l){document.querySelectorAll('.lang').forEach(function(e){e.classList.toggle('on',e.dataset.l===l)});
@@ -151,6 +166,21 @@ document.querySelectorAll('form.wl').forEach(function(f){f.addEventListener('sub
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){err.style.display='block';i.focus();return}err.style.display='none';
 var b=f.querySelector('button');b.disabled=true;
 fetch(f.action,{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.286590129':v})}).then(function(){f.classList.add('done')},function(){f.classList.add('done')});});});
+
+(function(){var el=document.getElementById('consent');
+function txt(){var nl=document.documentElement.lang==='nl';
+document.getElementById('consent-t').innerHTML=nl?'Mogen we anonieme bezoekcijfers meten (Google Analytics) om deze pagina te verbeteren? Zonder toestemming meten we niets. <a href="/core/privacy#nl">Privacy</a>':'May we measure anonymous visitor statistics (Google Analytics) to improve this page? Without consent we measure nothing. <a href="/core/privacy#en">Privacy</a>';
+document.getElementById('consent-no').textContent=nl?'Liever niet':'No thanks';document.getElementById('consent-yes').textContent=nl?'Dat mag':'Allow';}
+function get(){try{return localStorage.getItem('witapps.consent')}catch(e){return null}}
+function set(v){try{localStorage.setItem('witapps.consent',v)}catch(e){}el.hidden=true;if(v==='granted')window.__wa_load();else{gtag('consent','update',{analytics_storage:'denied'});if(window.__wa_loaded)location.reload()}}
+txt();document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',txt)});
+if(!get())el.hidden=false;
+document.getElementById('consent-yes').onclick=function(){set('granted')};
+document.getElementById('consent-no').onclick=function(){set('denied')};
+document.querySelectorAll('.cset').forEach(function(b){b.onclick=function(){txt();el.hidden=false}});
+document.querySelectorAll('a[href*="groups.google.com"]').forEach(function(a){a.addEventListener('click',function(){gtag('event','join_test_group',{link_url:a.href})})});
+document.querySelectorAll('form.wl').forEach(function(f){f.addEventListener('submit',function(){if(f.classList.contains('done')||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.querySelector('input').value.trim()))gtag('event','iphone_waitlist')})});
+})();
 </script>
 </body>
 </html>
