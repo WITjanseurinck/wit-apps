@@ -80,6 +80,15 @@ ol.steps p{margin:0 0 12px}
 .card.dark p{margin:0 0 16px}
 @media (min-width:620px){.grid{grid-template-columns:1fr 1fr}.ph{width:230px}.ph.b{margin-left:-115px}.phones{height:480px}}
 @media (max-width:420px){.ph{width:150px;border-radius:28px;padding:6px}.ph img{border-radius:22px}.ph.b{margin-left:-75px}.phones{height:330px}}
+.wl{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+.wl input{flex:1 1 220px;min-width:0;font:600 16px/1 var(--body);padding:14px 18px;border:var(--sticker);border-radius:999px;background:#fff;color:var(--ink)}
+.wl input::placeholder{color:#8A8498}
+.wl button{cursor:pointer}
+.wl-ok{display:none;margin:0;font-weight:700;color:var(--lime)}
+.wl.done{display:none}.wl.done+.wl-ok{display:block}
+.wl-err{margin:10px 0 0;font-size:14px;color:#FFB3D1;display:none}
+.card.dark small{display:block;margin-top:12px;font-size:13px;color:#BDB6CC}
+.card.dark small a{color:#fff}
 :focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:6px}
 @media (min-width:720px){.mark{right:-200px;top:40px;width:300px}}
 html{scroll-behavior:smooth}
@@ -108,7 +117,7 @@ html{scroll-behavior:smooth}
 <li><h3>Installeer Core</h3><p>Deze stap gaat open zodra Google de testversie heeft goedgekeurd. Dat duurt nog een paar dagen.</p><span class="btn off" aria-disabled="true">Installeer de testversie</span></li>
 <li><h3>Train en zeg wat je ervan vindt</h3><p>Mail naar <a href="mailto:jan@wit.agency">jan@wit.agency</a> of stuur me een berichtje.</p></li>
 </ol></section>
-<section class="card dark"><h2>iPhone</h2><p>De iPhone-versie komt later. Wil je een seintje als het zover is? Stuur me een mailtje, dan zet ik je op de lijst.</p><a class="btn w" href="mailto:jan@wit.agency?subject=Core%20voor%20iPhone&body=Laat%20me%20weten%20wanneer%20Core%20op%20de%20iPhone%20komt.">Hou me op de hoogte</a></section>
+<section class="card dark"><h2>iPhone</h2><p>De iPhone-versie komt later. Wil je een seintje als het zover is? Laat je mailadres achter, dan stuur ik je een berichtje.</p><form class="wl" action="https://docs.google.com/forms/d/e/1FAIpQLSf8sHm2QlRDNugEeaWYHmXMSxEgMbYpZIklOaPlDfda9B4FgQ/formResponse" method="post" novalidate><label class="sr" for="wl-nl" style="position:absolute;left:-9999px">Je mailadres</label><input id="wl-nl" type="email" name="entry.286590129" placeholder="jij@voorbeeld.be" autocomplete="email" required><button class="btn" type="submit">Hou me op de hoogte</button></form><p class="wl-ok">Genoteerd! Je hoort van me zodra Core op de iPhone staat.</p><p class="wl-err">Dat lijkt geen geldig mailadres.</p><small>We gebruiken je adres enkel voor dit ene bericht. Meer in de <a href="/core/privacy#nl">privacyverklaring</a>.</small></section>
 <p class="upd">Core is een app van WIT bv. <a href="/core/privacy#nl" style="color:#fff;font-weight:700">Privacyverklaring</a></p>
 </div>
 <div class="lang" lang="en" data-l="en" id="en">
@@ -126,7 +135,7 @@ html{scroll-behavior:smooth}
 <li><h3>Install Core</h3><p>This step opens as soon as Google has approved the test version. That will take a few more days.</p><span class="btn off" aria-disabled="true">Install the test version</span></li>
 <li><h3>Train and tell me what you think</h3><p>Email <a href="mailto:jan@wit.agency">jan@wit.agency</a> or send me a message.</p></li>
 </ol></section>
-<section class="card dark"><h2>iPhone</h2><p>The iPhone version is coming later. Want a heads-up when it is ready? Send me an email and I will put you on the list.</p><a class="btn w" href="mailto:jan@wit.agency?subject=Core%20for%20iPhone&body=Let%20me%20know%20when%20Core%20comes%20to%20iPhone.">Keep me posted</a></section>
+<section class="card dark"><h2>iPhone</h2><p>The iPhone version is coming later. Want a heads-up when it is ready? Leave your email address and I will let you know.</p><form class="wl" action="https://docs.google.com/forms/d/e/1FAIpQLSf8sHm2QlRDNugEeaWYHmXMSxEgMbYpZIklOaPlDfda9B4FgQ/formResponse" method="post" novalidate><label class="sr" for="wl-en" style="position:absolute;left:-9999px">Your email address</label><input id="wl-en" type="email" name="entry.286590129" placeholder="you@example.com" autocomplete="email" required><button class="btn" type="submit">Keep me posted</button></form><p class="wl-ok">Got it! You will hear from me as soon as Core is on iPhone.</p><p class="wl-err">That does not look like a valid email address.</p><small>We only use your address for this one message. More in the <a href="/core/privacy#en">privacy statement</a>.</small></section>
 <p class="upd">Core is an app by WIT bv. <a href="/core/privacy#en" style="color:#fff;font-weight:700">Privacy statement</a></p>
 </div>
 </main>
@@ -139,6 +148,10 @@ document.querySelectorAll('.seg button').forEach(function(b){b.setAttribute('ari
 document.title=l==='nl'?'Core: samen core trainen':'Core: train your core together';}
 var h=location.hash,l=h==='#en'||h==='#testing'?'en':h==='#nl'||h==='#testen'?'nl':((navigator.language||'nl').toLowerCase().indexOf('nl')===0?'nl':'en');
 set(l);document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set);history.replaceState(null,'','#'+b.dataset.set)})});})();
+document.querySelectorAll('form.wl').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var i=f.querySelector('input'),err=f.parentNode.querySelector('.wl-err'),v=i.value.trim();
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){err.style.display='block';i.focus();return}err.style.display='none';
+var b=f.querySelector('button');b.disabled=true;
+fetch(f.action,{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.286590129':v})}).then(function(){f.classList.add('done')},function(){f.classList.add('done')});});});
 </script>
 </body>
 </html>
