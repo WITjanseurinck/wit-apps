@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "core.wit.sports",
+      "sha256_cert_fingerprints": [
+        "82:E2:23:87:2B:00:D4:A2:B8:AE:B5:01:7C:C8:9A:9C:BE:3E:A0:76:02:5D:99:2A:1F:69:0F:FD:BA:8F:66:46",
+        "60:B3:BE:48:05:76:96:DD:B8:B3:95:EC:C4:C8:76:2C:42:08:36:86:84:F1:5A:4A:9C:83:81:C4:13:65:3E:6A"
+      ]
+    }
+  }
+]
